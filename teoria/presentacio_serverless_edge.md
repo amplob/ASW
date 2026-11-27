@@ -219,9 +219,8 @@ export default {
     if (hit) return new Response(hit);
 
     const res = await fetch(ORIGEN + url.pathname);
-    ctx.waitUntil(
-      env.KV.put(url.pathname, await res.clone().text())
-    );
+    ctx.waitUntil(env.KV.put(url.pathname,
+                  await res.clone().text()));
     return res;
   }
 };
@@ -389,6 +388,8 @@ La taula central de la presentació.
 | **Bo per a** | Lògica de negoci, feina pesada, accés a la BD | Redireccions, A/B, autenticació de vora, capçaleres, geolocalització, personalització de la cache |
 
 ### El cas d'AWS: fins i tot l'edge té dos nivells
+
+**No va a la diapositiva: és a les notes de l'orador.** La taula principal ja omple la diapositiva, i saturar-la penalitza a la rúbrica. Serveix per respondre si pregunten per AWS en concret.
 
 | | **CloudFront Functions** | **Lambda@Edge** |
 | --- | --- | --- |
